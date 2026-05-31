@@ -1,0 +1,22 @@
+name: validate-prompts
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate prompts and check they are in sync with skills/
+        run: python scripts/export_prompts.py --check
+
+      - name: Validate plugin manifests
+        run: |
+          python -c "import json; json.load(open('.claude-plugin/plugin.json')); json.load(open('.claude-plugin/marketplace.json')); print('manifests ok')"

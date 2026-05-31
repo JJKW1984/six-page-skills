@@ -1,0 +1,23 @@
+# Python bytecode (scripts/export_prompts.py is stdlib and run directly; caches
+# only appear if it is imported or tested)
+__pycache__/
+*.py[cod]
+
+# Local virtual environments
+.venv/
+venv/
+env/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# NOTE: prompts/ is intentionally committed. It is generated from skills/ by
+# scripts/export_prompts.py and guarded by `--check`, but it is the second
+# delivery format (paste-anywhere prompts), so it must stay tracked. Do not ignore it.
