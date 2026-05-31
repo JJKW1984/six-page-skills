@@ -1,0 +1,16 @@
+{
+  "name": "six-pager",
+  "description": "An expert toolkit for writing Amazon-style Six-Pager narrative memos — a foundational expert skill plus seven workflow skills covering kickoff framing, goals, tenets, drafting, self-review, pre-mortem, and reviewer coaching.",
+  "version": "1.0.0",
+  "author": {
+    "name": "JosephJohnKarl"
+  },
+  "keywords": [
+    "six-pager",
+    "amazon",
+    "narrative-memo",
+    "writing",
+    "product-management",
+    "bezos"
+  ]
+}

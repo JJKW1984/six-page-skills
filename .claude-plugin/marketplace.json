@@ -1,0 +1,13 @@
+{
+  "name": "six-pager",
+  "owner": {
+    "name": "JosephJohnKarl"
+  },
+  "plugins": [
+    {
+      "name": "six-pager",
+      "source": "./",
+      "description": "Amazon Six-Pager writing toolkit: an expert skill plus seven workflow skills."
+    }
+  ]
+}
