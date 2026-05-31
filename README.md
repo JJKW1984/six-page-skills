@@ -28,23 +28,38 @@ The `six-pager-expert` skill also bundles the full source material it distills u
 This repository doubles as a plugin marketplace. From inside Claude Code:
 
 ```
-/plugin marketplace add JosephJohnKarl/six-page-skills
+/plugin marketplace add JJKW1984/six-page-skills
 /plugin install six-pager@six-pager
 ```
 
-(Replace `JosephJohnKarl/six-page-skills` with your GitHub `owner/repo` once pushed. To try it from a local clone, point the first command at the repo path instead, e.g. `/plugin marketplace add ./six-page-skills`.)
+(Replace `JJKW1984/six-page-skills` with your GitHub `owner/repo` once pushed. To try it from a local clone, point the first command at the repo path instead, e.g. `/plugin marketplace add ./six-page-skills`.)
 
 Once installed, the skills load automatically when your conversation matches their triggers — ask to "scope a six-pager for X" and `six-pager-kickoff` engages; paste a finished draft and ask for a critique and `six-pager-self-review` engages. You can also invoke any skill explicitly by name.
 
 ### As standalone prompts
 
-Every skill body is fully self-contained — no setup required. Open any [`SKILL.md`](skills/), copy everything below the YAML frontmatter, and paste it into:
+The [`prompts/`](prompts/) folder holds the same expertise as eight ready-to-paste, fully self-contained Markdown files — no plugin, no frontmatter, no setup. Start with [`prompts/six-pager-system-instruction.md`](prompts/six-pager-system-instruction.md) to turn any session into a Six-Pager expert, then reach for the matching workflow prompt for the moment you're in:
+
+| File | Moment |
+|---|---|
+| [`six-pager-system-instruction.md`](prompts/six-pager-system-instruction.md) | Always-on expert grounding (paste once per session). |
+| [`prompt-1-kickoff-framing.md`](prompts/prompt-1-kickoff-framing.md) | Scope a vague idea before drafting. |
+| [`prompt-2-goals-refinement.md`](prompts/prompt-2-goals-refinement.md) | Pressure-test rough goals into measurable targets. |
+| [`prompt-3-tenets-development.md`](prompts/prompt-3-tenets-development.md) | Turn values platitudes into real decision rules. |
+| [`prompt-4-section-drafter.md`](prompts/prompt-4-section-drafter.md) | Draft one section from raw notes. |
+| [`prompt-5-self-review.md`](prompts/prompt-5-self-review.md) | Self-critique a complete draft. |
+| [`prompt-6-premortem.md`](prompts/prompt-6-premortem.md) | Red-team a near-final draft. |
+| [`prompt-7-reviewer-coaching.md`](prompts/prompt-7-reviewer-coaching.md) | Critique someone else's memo. |
+
+Open the file you need, copy its whole contents, and paste it into:
 
 - **Claude** — the Custom Instructions / Project Instructions field, or the start of a conversation.
 - **GitHub Copilot** — a `.github/copilot-instructions.md` file or an inline chat prompt.
 - **ChatGPT or any other assistant** — a system/custom-instruction field or the first message.
 
 Then paste your own initiative, goals, or draft after it.
+
+> The prompts are generated from the skill bodies by [`scripts/export_prompts.py`](scripts/export_prompts.py) — `skills/` stays the single source of truth, and CI fails if `prompts/` drifts out of sync.
 
 ## The Six-Pager format at a glance
 
@@ -77,6 +92,11 @@ six-page-skills/
 │   ├── six-pager-self-review/SKILL.md
 │   ├── six-pager-premortem/SKILL.md
 │   └── six-pager-reviewer-coaching/SKILL.md
+├── prompts/                     # standalone, self-contained prompts (generated from skills/)
+├── scripts/
+│   └── export_prompts.py        # regenerate + validate prompts/ from the skill bodies
+├── .github/workflows/
+│   └── validate-prompts.yml     # CI: validate prompts, drift gate, manifest check
 ├── docs/
 │   └── build-spec.md            # the original spec that generated this kit
 ├── README.md
